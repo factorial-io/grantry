@@ -41,6 +41,18 @@
       "automerge": true
     },
     {
+      "description": "RustCrypto crates share digest/crypto-common: a lone sha2 or hmac bump does not compile, so update them together.",
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "sha2",
+        "hmac",
+        "digest"
+      ],
+      "groupName": "rustcrypto"
+    },
+    {
       "description": "Never automerge jsonwebtoken: it decides the token bytes every host's existing connections depend on.",
       "matchManagers": [
         "cargo"
