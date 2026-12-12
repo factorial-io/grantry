@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.2](https://github.com/factorial-io/grantry/compare/grantry-redis-v0.2.1...grantry-redis-v0.2.2) (2026-12-12)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * grantry bumped from 0.6.1 to 0.6.2
+  * dev-dependencies
+    * grantry bumped from 0.6.1 to 0.6.2
+
 ## [0.2.1](https://github.com/factorial-io/grantry/compare/grantry-redis-v0.2.0...grantry-redis-v0.2.1) (2026-11-21)
 
 

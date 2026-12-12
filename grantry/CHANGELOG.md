@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/factorial-io/grantry/compare/v0.6.1...v0.6.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update sha2 0.11, hmac 0.13, rand 0.10, base64 0.23 ([5055da8](https://github.com/factorial-io/grantry/commit/5055da8286ae5096acee63de6a984abbe84896c7))
+
 ## [0.6.1](https://github.com/factorial-io/grantry/compare/v0.6.0...v0.6.1) (2026-11-21)
 
 
