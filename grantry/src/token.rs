@@ -197,7 +197,7 @@ pub fn verify_as<T: serde::de::DeserializeOwned>(
 /// `rust_crypto` feature, which also brings `rsa` and the elliptic-curve
 /// crates (and their advisories) that grantry never uses (#33).
 mod hmac_provider {
-    use hmac::{Hmac, Mac};
+    use hmac::{Hmac, KeyInit, Mac};
     use jsonwebtoken::crypto::{CryptoProvider, JwtSigner, JwtVerifier, KeyUtils};
     use jsonwebtoken::errors::{ErrorKind, Result};
     use jsonwebtoken::signature::{self, Signer, Verifier};
@@ -227,9 +227,9 @@ mod hmac_provider {
         fn new(algorithm: Algorithm, secret: &[u8]) -> Result<Self> {
             let invalid = |_| ErrorKind::InvalidKeyFormat;
             Ok(match algorithm {
-                Algorithm::HS256 => Self::Hs256(Mac::new_from_slice(secret).map_err(invalid)?),
-                Algorithm::HS384 => Self::Hs384(Mac::new_from_slice(secret).map_err(invalid)?),
-                Algorithm::HS512 => Self::Hs512(Mac::new_from_slice(secret).map_err(invalid)?),
+                Algorithm::HS256 => Self::Hs256(KeyInit::new_from_slice(secret).map_err(invalid)?),
+                Algorithm::HS384 => Self::Hs384(KeyInit::new_from_slice(secret).map_err(invalid)?),
+                Algorithm::HS512 => Self::Hs512(KeyInit::new_from_slice(secret).map_err(invalid)?),
                 _ => return Err(ErrorKind::InvalidAlgorithm.into()),
             })
         }
